@@ -45,6 +45,46 @@ The bot operates using:
 -- Not optimized for tiny decimals prices pairs
 ---
 
+# BOT's lyfecycle
+
+# Bot Lifecycle
+
+The trading bot operates as a continuous state machine, following the workflow below:
+
+1. **Load Market Data**
+
+   * Retrieve the latest daily OHLCV data from the Binance API.
+
+2. **Pattern Detection**
+
+   * Continuously analyze incoming market data until a valid trading pattern is detected.
+
+3. **Buy Signal**
+
+   * Once the pattern is fully confirmed, generate a **BUY** signal.
+
+4. **Order Placement**
+
+   * Submit a **BUY Stop-Limit** order.
+   * Start a dedicated monitoring thread to track the order status.
+
+5. **Position Management**
+
+   * After the **BUY Stop-Limit** order has been filled, immediately place a **SELL Stop-Limit** order to protect and manage the position.
+
+6. **Daily Order Update**
+
+   * While the **SELL Stop-Limit** order remains open, update it once per day by:
+
+     * Canceling the existing order.
+     * Calculating the new stop price.
+     * Placing a new **SELL Stop-Limit** order using the updated values.
+
+7. **Cycle Restart**
+
+   * When the **SELL Stop-Limit** order is executed, the position is closed and the bot returns to **Pattern Detection**, waiting for the next trading opportunity.
+
+
 ## Disclaimer
 
 This software is provided for educational and research purposes only.
@@ -59,7 +99,6 @@ Always test thoroughly in a simulated environment before considering any form of
 
 Possible future enhancements include:
 
-- RSI confirmation filters
 - Order book analysis
 - Volume analysis
 - Stop-loss and take-profit management
