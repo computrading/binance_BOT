@@ -381,10 +381,10 @@ def trading_on(df, params_daily, ctx):
         order_status = client.get_order(symbol=SYMBOL, orderId=ctx['order_id'])
         side = order_status['side']
         status = order_status['status']
-        print(f"------------------Order {tx['order_id']} - {status} - {side}")
+        print(f"------------------Order {ctx['order_id']} - {status} - {side}")
 
         if side == "SELL" and status != "FILLED":
-            print(f"------------------Order {tx['order_id']} non eseguito : Attaualizzazione")
+            print(f"------------------Order {ctx['order_id']} non eseguito : Attaualizzazione")
             client.cancel_order(symbol=SYMBOL, orderId=ctx['order_id'])
                         
             print(f"------------------Waiting order cancellation {ctx['order_id']}")
